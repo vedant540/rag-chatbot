@@ -1,0 +1,18 @@
+
+> web@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+- Environments: .env.local
+✓ Ready in 7.4s
+
+ GET / 200 in 1694ms (next.js: 1126ms, application-code: 568ms)
+ GET / 200 in 68ms (next.js: 6ms, application-code: 61ms)
+ GET / 200 in 729ms (next.js: 276ms, application-code: 453ms)
+ GET /dashboard 200 in 1028ms (next.js: 216ms, application-code: 812ms)
+ GET /chat 200 in 953ms (next.js: 92ms, application-code: 861ms)
+ GET /chat 200 in 392ms (next.js: 30ms, application-code: 362ms)
+ GET /dashboard 200 in 321ms (next.js: 31ms, application-code: 290ms)
+ GET /chat 200 in 182ms (next.js: 48ms, application-code: 134ms)

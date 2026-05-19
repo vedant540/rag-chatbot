@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-core"
+version = "0.1.0"
+description = "Persistent RAG core: ingestion, ChromaDB, retrieval, generation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=0.5.0,<0.6",
+    "langchain>=0.3.0,<0.4",
+    "langchain-chroma>=0.2.0,<0.3",
+    "langchain-community>=0.3.0,<0.4",
+    "langchain-ollama>=0.2.0,<0.3",
+    "langchain-openai>=0.3.0,<0.4",
+    "langchain-text-splitters>=0.3.0,<0.4",
+    "pydantic>=2.0,<3",
+    "pydantic-settings>=2.0,<3",
+    "python-dotenv>=1.0,<2",
+    "pypdf>=5.0,<6",
+    "sentence-transformers>=3.0,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9"]
+
+[project.scripts]
+rag-ingest = "rag_core.ingestion.cli:main_ingest"
+rag-query = "rag_core.retrieval.cli:main_query"
+rag-chat = "rag_core.generation.cli:main_chat"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rag_core*"]

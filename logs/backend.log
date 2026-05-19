@@ -1,0 +1,39 @@
+2026-05-19 14:09:34 | INFO     | app.main | RAG API started | root=C:\Users\Admin\rag-chatbot | chroma=C:\Users\Admin\rag-chatbot\storage\chroma
+INFO:     127.0.0.1:64698 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52733 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51180 - "GET /collections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65203 - "GET /collections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52733 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49864 - "GET /collections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50715 - "GET /collections/dbms/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51378 - "GET /collections/dbms/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51180 - "GET /collections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60597 - "OPTIONS /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60597 - "POST /chat HTTP/1.1" 200 OK
+2026-05-19 14:11:19 | INFO     | app.services.chat | Streaming chat request collection=dbms top_k=8
+2026-05-19 14:11:19 | INFO     | rag_core.retrieval.retriever | Retriever cache miss collection=dbms
+2026-05-19 14:11:19 | INFO     | rag_core.embeddings.providers | Embedding cache miss provider=local model=sentence-transformers/all-MiniLM-L6-v2
+2026-05-19 14:12:01 | INFO     | sentence_transformers.SentenceTransformer | Use pytorch device_name: cpu
+2026-05-19 14:12:01 | INFO     | sentence_transformers.SentenceTransformer | Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-05-19 14:12:34 | INFO     | rag_core.vectorstore.chroma_store | Chroma store cache miss collection=dbms
+2026-05-19 14:12:36 | ERROR    | chromadb.telemetry.product.posthog | Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-05-19 14:12:36 | ERROR    | chromadb.telemetry.product.posthog | Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-05-19 14:12:37 | ERROR    | chromadb.telemetry.product.posthog | Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+2026-05-19 14:12:37 | INFO     | rag_core.generation.llm | LLM cache miss provider=groq model=llama-3.1-8b-instant
+2026-05-19 14:12:44 | INFO     | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58304 - "OPTIONS /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58304 - "POST /chat HTTP/1.1" 200 OK
+2026-05-19 14:16:32 | INFO     | app.services.chat | Streaming chat request collection=dbms top_k=8
+2026-05-19 14:16:32 | INFO     | rag_core.retrieval.retriever | Retriever cache hit collection=dbms
+2026-05-19 14:16:33 | INFO     | rag_core.generation.llm | LLM cache hit provider=groq model=llama-3.1-8b-instant
+2026-05-19 14:16:33 | INFO     | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:61461 - "GET /collections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50648 - "GET /collections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51875 - "GET /collections/dbms/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59609 - "GET /collections/dbms/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57909 - "OPTIONS /chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57909 - "POST /chat HTTP/1.1" 200 OK
+2026-05-19 14:19:22 | INFO     | app.services.chat | Streaming chat request collection=dbms top_k=8
+2026-05-19 14:19:22 | INFO     | rag_core.retrieval.retriever | Retriever cache hit collection=dbms
+2026-05-19 14:19:22 | INFO     | rag_core.generation.llm | LLM cache hit provider=groq model=llama-3.1-8b-instant
+2026-05-19 14:19:24 | INFO     | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

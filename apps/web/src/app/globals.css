@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05060a;
+  --foreground: #e8edf7;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+  --panel: rgba(12, 18, 30, 0.66);
+  --panel-strong: rgba(15, 23, 42, 0.82);
+  --border: rgba(148, 163, 184, 0.16);
+  --glow: rgba(34, 211, 238, 0.24);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 20% -10%, rgba(34, 211, 238, 0.11), transparent 30rem),
+    radial-gradient(circle at 100% 10%, rgba(99, 102, 241, 0.1), transparent 28rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+}
+
+.prose {
+  --tw-prose-body: #cbd5e1;
+  --tw-prose-headings: #f8fafc;
+  --tw-prose-bold: #f8fafc;
+  --tw-prose-bullets: #22d3ee;
+  --tw-prose-links: #67e8f9;
+}
+
+.prose :where(p):not(:where([class~="not-prose"] *)) {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose :where(h1,h2,h3,h4):not(:where([class~="not-prose"] *)) {
+  margin-top: 1.05rem;
+  margin-bottom: 0.45rem;
+  letter-spacing: 0;
+}
+
+.prose :where(h2,h3,h4):not(:where([class~="not-prose"] *)) {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  background: rgba(34, 211, 238, 0.08);
+  padding: 0.15rem 0.55rem;
+  color: #cffafe;
+}
+
+.prose pre {
+  margin: 0.85rem 0;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.prose :where(ul,ol):not(:where([class~="not-prose"] *)) {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+  padding-left: 1.2rem;
+}
+
+.prose :where(li):not(:where([class~="not-prose"] *)) {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleX(0.72);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes typing-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-surface {
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    var(--panel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 80px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(24px);
+}
+
+.typing-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.48rem;
+  height: 1rem;
+  margin-left: 0.2rem;
+  border-radius: 999px;
+  background: #67e8f9;
+  vertical-align: -0.15rem;
+  animation: typing-caret 1s steps(1) infinite;
+}
+
+.retrieval-progress span {
+  animation: soft-pulse 1.3s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.retrieval-progress span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.retrieval-progress span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.float-in {
+  animation: float-in 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

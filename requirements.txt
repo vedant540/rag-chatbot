@@ -1,0 +1,21 @@
+# Core RAG (M0/M1)
+chromadb>=0.5.0,<0.6
+langchain>=0.3.0,<0.4
+langchain-chroma>=0.2.0,<0.3
+langchain-community>=0.3.0,<0.4
+langchain-ollama>=0.2.0,<0.3
+langchain-openai>=0.3.0,<0.4
+langchain-text-splitters>=0.3.0,<0.4
+pydantic>=2.0,<3
+pydantic-settings>=2.0,<3
+python-dotenv>=1.0,<2
+pypdf>=5.0,<6
+sentence-transformers>=3.0,<4
+
+# API (M3)
+fastapi>=0.115.0,<0.116
+python-multipart>=0.0.9,<1
+uvicorn[standard]>=0.32.0,<0.33
+
+# Dev / CLI
+pytest>=8.0,<9
